@@ -1,4 +1,16 @@
-This section assumes that you have installed the package in development mode.
+### Setup
+
+Clone the repository and install the package in development mode with an activated virtual environment:
+
+```console
+git clone git@github.com:Imageomics/TaxonoPy.git
+cd TaxonoPy
+```
+
+Set up and activate a virtual environment.
+
+Install the package in development mode:
+
 ```console
 pip install -e ".[dev]"
 ```
