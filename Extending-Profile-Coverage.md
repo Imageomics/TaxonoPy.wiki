@@ -39,17 +39,17 @@ e.g. output (among others):
 ```
 
 3. Use the `gnverifier` CLI to investigate the case further.
-An Apptainer image may be retrieved with (already done on OSC):
+This can be installed using any method outlined in the [gnverifier CLI installation instructions](https://github.com/gnames/gnverifier?tab=readme-ov-file#installation) or the [Docker image](https://hub.docker.com/r/gnames/gnverifier/tags). On HPC, an Apptainer image may be retrieved with:
 ```
 apptainer pull /fs/ess/PAS2136/apps/gnverifier_latest.sif docker://gnames/gnverifier:latest
 ```
+This is already done on OSC.
 
-In your `~/.bashrc`, add:
+For use on OSC, in your `~/.bashrc`, add:
 ```
 alias gnverifier='apptainer --silent exec --bind /etc/ssl:/etc/ssl --bind /etc/pki:/etc/pki /fs/ess/PAS2136/apps/gnverifier_latest.sif gnverifier'
 ```
-and do `source ~/.bashrc`.
-Then you can enter CLI commands that replicate TaxonoPy queries which point to this image to run the container, such as:
+and do `source ~/.bashrc`. Then you can enter CLI commands that replicate TaxonoPy queries which point to this image to run the container, such as:
 ```
 gnverifier -s 11 -j 1 --format compact --all_matches --capitalize "Pheidole sp. TZ01" | jq
 ```
