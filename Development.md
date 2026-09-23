@@ -15,6 +15,35 @@ Install the package in development mode:
 pip install -e ".[dev]"
 ```
 
+## Documentation Site
+
+The documentation at https://imageomics.github.io/TaxonoPy is built with MkDocs Material from `docs/` and `mkdocs.yml`. It is published to the `gh-pages` branch by `.github/workflows/deploy-docs.yaml`.
+
+### When the live site updates
+
+The live site is rebuilt only when a GitHub release is published, and it is built from that release's tag. Merging to `main` does **not** update the live site. This keeps the published documentation in sync with the version users install from PyPI. Docs changes merged to `main` go live with the next release.
+
+This was adopted in #33. Before that, the site deployed on every push to `main`.
+
+### Previewing changes in a pull request
+
+Every pull request from a branch in this repository gets a preview at `https://imageomics.github.io/TaxonoPy/pr-<number>/`. The preview is rebuilt on each push and removed automatically when the PR closes. Pull requests from forks are not previewed, so build locally instead.
+
+### Building locally
+
+Install the docs extra and start the live-reloading server:
+
+```console
+pip install -e ".[docs]"
+mkdocs serve
+```
+
+The site is then served at http://127.0.0.1:8000.
+
+### Checking the build without deploying
+
+Maintainers can run the workflow manually from the Actions tab with **Run workflow**. A manual run builds the site but never deploys it. It is a useful check before publishing a release.
+
 ### OpenAPI Specification Managment and Type Generation
 
 `TaxonoPy` uses GNVerifier to generate and integrates with its API from its OpenAPI specification.
