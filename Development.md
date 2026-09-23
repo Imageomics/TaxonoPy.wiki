@@ -1,4 +1,4 @@
-### Setup
+## Setup
 
 Clone the repository and install the package in development mode with an activated virtual environment:
 
@@ -44,7 +44,7 @@ The site is then served at http://127.0.0.1:8000.
 
 Maintainers can run the workflow manually from the Actions tab with **Run workflow**. A manual run builds the site but never deploys it. It is a useful check before publishing a release.
 
-### OpenAPI Specification Managment and Type Generation
+## OpenAPI Specification Managment and Type Generation
 
 `TaxonoPy` uses GNVerifier to generate and integrates with its API from its OpenAPI specification.
 
@@ -55,7 +55,7 @@ To check for changes in the OpenAPI specification, run:
 python scripts/generate_gnverifier_types.py
 ```
 
-### Cache inspection
+## Cache inspection
 1. Identify the namespace via CLI
 ```
 taxonopy --cache-dir ~/diskcache \
