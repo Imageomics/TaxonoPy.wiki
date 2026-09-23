@@ -46,6 +46,9 @@ Maintainers can run the workflow manually from the Actions tab with **Run workfl
 
 ## OpenAPI Specification Managment and Type Generation
 
+> [!WARNING]
+> Needs attention.
+
 `TaxonoPy` uses GNVerifier to generate and integrates with its API from its OpenAPI specification.
 
 The script that handles this is `scripts/generate_gnverifier_types.py`, which saves `api_specs/gnverifier_openapi.json` and from this produces `src/taxonopy/types/gnverifier.py`.
@@ -101,6 +104,10 @@ print(meta)
 # -> {'checksum': 'fe190ad3f491a023d6d630ad78fead71e0877da731c7132e62d8bdf04e0565c6', 'timestamp': '2025-12-16T10:09:30.188566', 'serializer': 'diskcache', 'version': 1, 'function': 'create_entry_groups', 'execution_time': 1.3435392379760742}
 ```
 4. Inspect the cached data
+
+> [!WARNING]
+> Needs attention.
+
 ```
 value = cache.get(value_key)
 print(len(value))           # number of entries cached
